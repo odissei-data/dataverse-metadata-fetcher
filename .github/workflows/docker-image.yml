@@ -62,5 +62,8 @@ jobs:
           password: ${{ secrets.DOCKER_HUB_ACCESS_PASSWORD }}
       - name: Push to dockerhub
         run: |
-          docker build . --file Dockerfile --tag fjodorvr/dataverse-metadata-fetcher:${{ env.version }}
+          docker build . --file Dockerfile \
+            -t fjodorvr/dataverse-metadata-fetcher:${{ env.version }} \
+            -t fjodorvr/dataverse-metadata-fetcher:latest
           docker push fjodorvr/dataverse-metadata-fetcher:${{ env.version }}
+          docker push fjodorvr/dataverse-metadata-fetcher:latest
